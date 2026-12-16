@@ -1,0 +1,5 @@
+/* 评审团 Pingshentuan — Obsidian 插件样式（尽量贴近原生主题） */
+.pingshentuan-result-callout {
+  border-left: 3px solid var(--interactive-accent);
+  padding-left: 12px;
+}

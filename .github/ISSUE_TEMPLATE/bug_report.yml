@@ -1,0 +1,73 @@
+name: Bug 报告
+description: 报告一个问题（崩溃、报错、行为异常）
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述
+      description: 发生了什么？你期望发生什么？
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 运行 `pingshentuan review ...`
+        2. 看到 ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本信息
+      description: 请贴出 `pingshentuan --version`、`node --version` 与操作系统
+      placeholder: "0.2.0 / Node 22 / Windows 11"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 使用方式
+      options:
+        - CLI review
+        - CLI 复审 (--follow-up)
+        - CLI 续跑 (--resume)
+        - MCP Server
+        - Node 库
+        - GitHub Action
+        - 其他
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: 涉及的模型服务商
+      options:
+        - DeepSeek
+        - Qwen / DashScope
+        - Kimi / Moonshot
+        - GLM / 智谱
+        - 豆包 / 火山方舟
+        - 混元 / 硅基流动 / ModelScope
+        - OpenAI / OpenRouter
+        - Ollama / vLLM（本地）
+        - 自定义 OpenAI 兼容接口
+        - 演示模式 (--demo)
+        - 其他
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志或 meta.json 片段
+      description: 请先移除其中的 API Key 等敏感信息
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 自查
+      options:
+        - label: 已使用最新版本并重新运行确认问题仍存在
+          required: false
+        - label: 我已确认日志中不包含 API Key 等敏感信息
+          required: false

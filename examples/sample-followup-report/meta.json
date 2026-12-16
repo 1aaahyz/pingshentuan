@@ -1,0 +1,348 @@
+{
+  "tool": "pingshentuan",
+  "version": "0.4.0",
+  "demo": true,
+  "startedAt": "2026-12-16T09:46:52.164Z",
+  "finishedAt": "2026-12-16T09:46:52.176Z",
+  "resumedAt": [],
+  "document": {
+    "name": "demo-doc-v2.md",
+    "title": "「校园二手书」小程序需求文档（v0.2 修订稿）",
+    "chars": 838,
+    "truncated": false,
+    "chunked": false,
+    "images": [],
+    "sha256": "fd908088dfcd37cfe1a26a5533327e4e4a9968d21d001e58ad58a3466b14db34"
+  },
+  "options": {
+    "rounds": 2,
+    "temperature": 0.3,
+    "maxTokens": 4096,
+    "timeoutMs": 180000,
+    "retries": 2,
+    "lang": "zh",
+    "template": "prd",
+    "focus": [],
+    "html": true,
+    "docx": true,
+    "lint": true,
+    "currency": "USD",
+    "budget": null
+  },
+  "chairman": "模拟主席",
+  "followUp": {
+    "from": "C:\\Users\\xiaohan\\Documents\\Qoder\\2026-12-16\\5e3dcc07\\pingshentuan\\examples\\sample-report",
+    "previousTitle": "「校园二手书」小程序需求文档（v0.1 草稿）",
+    "checklistCount": 5
+  },
+  "cache": {
+    "enabled": false,
+    "hits": 0
+  },
+  "lint": {
+    "stats": {
+      "chars": 838,
+      "lines": 42,
+      "headings": 7,
+      "paragraphs": 4,
+      "listItems": 11,
+      "tables": 1,
+      "codeBlocks": 0
+    },
+    "findings": [
+      {
+        "level": "info",
+        "rule": "empty-section",
+        "message": "标题「「校园二手书」小程序需求文档（v0.2 修订稿）」下没有内容",
+        "line": 1
+      }
+    ]
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": true,
+    "note": "按 token 用量与参考价估算，仅供参考，以实际账单为准",
+    "total": 0,
+    "saved": 0,
+    "unknownModels": [],
+    "byStage": {},
+    "byModel": {},
+    "calls": [
+      {
+        "stage": "reviews",
+        "name": "模拟评审 A",
+        "model": "mock-reviewer-1",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "reviews",
+        "name": "模拟评审 B",
+        "model": "mock-reviewer-2",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "reviews",
+        "name": "模拟评审 C",
+        "model": "mock-reviewer-3",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "critiques",
+        "name": "模拟评审 A",
+        "model": "mock-reviewer-1",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "critiques",
+        "name": "模拟评审 B",
+        "model": "mock-reviewer-2",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "critiques",
+        "name": "模拟评审 C",
+        "model": "mock-reviewer-3",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "final",
+        "name": "模拟主席",
+        "model": "mock-chairman",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      }
+    ]
+  },
+  "stages": {
+    "reviews": [
+      {
+        "name": "模拟评审 A",
+        "model": "mock-reviewer-1",
+        "status": "ok",
+        "durationMs": 1,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "reviews/1-模拟评审-a.md",
+        "error": null,
+        "cached": false
+      },
+      {
+        "name": "模拟评审 B",
+        "model": "mock-reviewer-2",
+        "status": "ok",
+        "durationMs": 0,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "reviews/2-模拟评审-b.md",
+        "error": null,
+        "cached": false
+      },
+      {
+        "name": "模拟评审 C",
+        "model": "mock-reviewer-3",
+        "status": "ok",
+        "durationMs": 0,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "reviews/3-模拟评审-c.md",
+        "error": null,
+        "cached": false
+      }
+    ],
+    "critiques": [
+      {
+        "name": "模拟评审 A",
+        "model": "mock-reviewer-1",
+        "status": "ok",
+        "durationMs": 0,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "critiques/1-模拟评审-a.md",
+        "error": null,
+        "cached": false
+      },
+      {
+        "name": "模拟评审 B",
+        "model": "mock-reviewer-2",
+        "status": "ok",
+        "durationMs": 0,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "critiques/2-模拟评审-b.md",
+        "error": null,
+        "cached": false
+      },
+      {
+        "name": "模拟评审 C",
+        "model": "mock-reviewer-3",
+        "status": "ok",
+        "durationMs": 0,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "critiques/3-模拟评审-c.md",
+        "error": null,
+        "cached": false
+      }
+    ],
+    "final": {
+      "name": "模拟主席",
+      "model": "mock-chairman",
+      "status": "ok",
+      "durationMs": 0,
+      "usage": {
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "totalTokens": 0
+      },
+      "file": "final-review.md",
+      "error": null,
+      "cached": false
+    }
+  },
+  "stats": {
+    "generatedAt": "2026-12-16T09:46:52.176Z",
+    "reviewerFindings": [
+      {
+        "name": "模拟评审 A",
+        "parsed": true,
+        "findings": {
+          "P0": 0,
+          "P1": 1,
+          "P2": 0
+        },
+        "total": 1
+      },
+      {
+        "name": "模拟评审 B",
+        "parsed": true,
+        "findings": {
+          "P0": 0,
+          "P1": 1,
+          "P2": 0
+        },
+        "total": 1
+      },
+      {
+        "name": "模拟评审 C",
+        "parsed": true,
+        "findings": {
+          "P0": 0,
+          "P1": 1,
+          "P2": 0
+        },
+        "total": 1
+      }
+    ],
+    "chairman": {
+      "parsed": true,
+      "verdict": "revise",
+      "issueCount": 1,
+      "bySeverity": {
+        "P0": 0,
+        "P1": 1,
+        "P2": 0
+      },
+      "consensus": 1,
+      "individual": 0,
+      "consensusRate": 100,
+      "disputeCount": 0,
+      "actionCount": 2,
+      "issues": [
+        {
+          "severity": "P1",
+          "title": "裁剪范围后排期未同步",
+          "location": "修改后的范围 / 进度章节",
+          "problem": "范围已经裁剪，但排期仍按旧计划书写，前后不一致。",
+          "suggestion": "按裁剪后的范围重排里程碑，并列出被推迟的内容。",
+          "raisedBy": [
+            "模拟评审 A",
+            "模拟评审 B",
+            "模拟评审 C"
+          ]
+        }
+      ],
+      "disputes": [],
+      "actions": [
+        "P1 按裁剪后的范围同步更新排期",
+        "P0 继续关闭上轮仍未解决的问题"
+      ]
+    },
+    "followUp": {
+      "total": 5,
+      "resolved": 1,
+      "partial": 1,
+      "unresolved": 3,
+      "resolutionRate": 30,
+      "items": [
+        {
+          "item": "目标缺少可验证的指标",
+          "severity": "P0",
+          "status": "resolved",
+          "note": "修改稿中已找到对应依据（模拟）。"
+        },
+        {
+          "item": "范围过大，缺少优先级",
+          "severity": "P0",
+          "status": "partial",
+          "note": "修改稿中已找到对应依据（模拟）。"
+        },
+        {
+          "item": "排期与工作量不匹配",
+          "severity": "P1",
+          "status": "unresolved",
+          "note": "修改稿中已找到对应依据（模拟）。"
+        },
+        {
+          "item": "风险描述停留在表面",
+          "severity": "P1",
+          "status": "unresolved",
+          "note": "修改稿中已找到对应依据（模拟）。"
+        },
+        {
+          "item": "缺少验收标准与合规说明",
+          "severity": "P2",
+          "status": "unresolved",
+          "note": "修改稿中已找到对应依据（模拟）。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC','Segoe UI','Microsoft YaHei',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05070c"/>
+      <stop offset="0.55" stop-color="#0b0d14"/>
+      <stop offset="1" stop-color="#101019"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="18%" cy="8%" r="55%">
+      <stop offset="0" stop-color="#0a84ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0a84ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="90%" cy="100%" r="55%">
+      <stop offset="0" stop-color="#5e5ce6" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#5e5ce6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2997ff"/>
+      <stop offset="1" stop-color="#5e5ce6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#glow1)"/>
+  <rect width="1280" height="640" fill="url(#glow2)"/>
+
+  <!-- brand -->
+  <g transform="translate(96,96)">
+    <rect width="76" height="76" rx="20" fill="url(#mark)"/>
+    <text x="38" y="53" font-size="40" font-weight="700" fill="#ffffff" text-anchor="middle">评</text>
+    <text x="100" y="34" font-size="22" font-weight="600" fill="#a1a1a6" letter-spacing="4">PINGSHENTUAN</text>
+    <text x="100" y="70" font-size="26" font-weight="600" fill="#f5f5f7">评审团 · 多模型文档评审</text>
+  </g>
+
+  <!-- headline -->
+  <text x="96" y="292" font-size="74" font-weight="700" fill="#f5f5f7" letter-spacing="-3">把一份文档，交给一个评审团。</text>
+  <text x="96" y="356" font-size="30" font-weight="500" fill="#86868b" letter-spacing="0.5">独立评审 → 匿名交叉质疑 → 主席汇总，一条命令得到可执行的修改清单。</text>
+
+  <!-- pills -->
+  <g font-size="20" font-weight="600">
+    <rect x="96" y="422" width="188" height="48" rx="24" fill="rgba(41,151,255,0.14)" stroke="rgba(41,151,255,0.35)"/>
+    <text x="190" y="453" fill="#64b5ff" text-anchor="middle">零第三方依赖</text>
+
+    <rect x="300" y="422" width="236" height="48" rx="24" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)"/>
+    <text x="418" y="453" fill="#d1d1d6" text-anchor="middle">任意 OpenAI 兼容接口</text>
+
+    <rect x="552" y="422" width="196" height="48" rx="24" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)"/>
+    <text x="650" y="453" fill="#d1d1d6" text-anchor="middle">MCP Server</text>
+
+    <rect x="764" y="422" width="212" height="48" rx="24" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)"/>
+    <text x="870" y="453" fill="#d1d1d6" text-anchor="middle">可视化 HTML 报告</text>
+
+    <rect x="992" y="422" width="176" height="48" rx="24" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)"/>
+    <text x="1080" y="453" fill="#d1d1d6" text-anchor="middle">CLI · 库 · Action</text>
+  </g>
+
+  <!-- bottom meta -->
+  <rect x="96" y="536" width="1088" height="1" fill="rgba(255,255,255,0.1)"/>
+  <text x="96" y="584" font-size="22" font-weight="500" fill="#6e6e73" font-family="'SF Mono',Consolas,monospace">$ pingshentuan review 我的方案.md</text>
+  <text x="1184" y="584" font-size="22" font-weight="600" fill="#8e8e93" text-anchor="end" font-family="'SF Mono',Consolas,monospace">github.com/1aaahyz/pingshentuan</text>
+</svg>

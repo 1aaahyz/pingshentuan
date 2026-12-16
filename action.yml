@@ -1,0 +1,91 @@
+name: "评审团 pingshentuan"
+description: "多模型文档评审：独立评审 → 匿名交叉质疑 → 主席汇总（零依赖，Node.js）"
+author: "1aaahyz"
+branding:
+  icon: "users"
+  color: "purple"
+
+inputs:
+  doc:
+    description: "要评审的文档路径（如 docs/design.md）"
+    required: true
+  config:
+    description: "council.config.json 的路径"
+    required: false
+    default: "council.config.json"
+  rounds:
+    description: "评审轮次：1 或 2"
+    required: false
+    default: "2"
+  out:
+    description: "报告输出根目录"
+    required: false
+    default: "reports"
+  template:
+    description: "评审模板：general|prd|paper|pitch|resume|report"
+    required: false
+    default: "general"
+  focus:
+    description: "关注维度（逗号分隔，如 logic,metrics）"
+    required: false
+    default: ""
+  lang:
+    description: "语言：zh 或 en"
+    required: false
+    default: "zh"
+  demo:
+    description: "设为 true 时使用本地模拟模型（不调用真实 API，无需 Key）"
+    required: false
+    default: "false"
+  artifact-name:
+    description: "上传的 artifact 名称（留空则不上传）"
+    required: false
+    default: "pingshentuan-report"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+
+    - name: Run review council
+      shell: bash
+      env:
+        INPUT_DOC: ${{ inputs.doc }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_ROUNDS: ${{ inputs.rounds }}
+        INPUT_OUT: ${{ inputs.out }}
+        INPUT_TEMPLATE: ${{ inputs.template }}
+        INPUT_FOCUS: ${{ inputs.focus }}
+        INPUT_LANG: ${{ inputs.lang }}
+        INPUT_DEMO: ${{ inputs.demo }}
+      run: |
+        set -euo pipefail
+        args=(review "$INPUT_DOC" --config "$INPUT_CONFIG" --out "$INPUT_OUT" --rounds "$INPUT_ROUNDS" --template "$INPUT_TEMPLATE" --lang "$INPUT_LANG" --no-cache)
+        if [ -n "$INPUT_FOCUS" ]; then args+=(--focus "$INPUT_FOCUS"); fi
+        if [ "$INPUT_DEMO" = "true" ]; then args+=(--demo); fi
+        node "$GITHUB_ACTION_PATH/bin/pingshentuan.js" "${args[@]}"
+
+    - name: Publish job summary
+      shell: bash
+      env:
+        INPUT_OUT: ${{ inputs.out }}
+      run: |
+        set -euo pipefail
+        final=$(find "$INPUT_OUT" -name final-review.md -printf '%T@ %p\n' 2>/dev/null | sort -n | tail -n 1 | cut -d' ' -f2- || true)
+        if [ -n "${final:-}" ]; then
+          echo "### 评审团 · $(basename "$(dirname "$final")")" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          cat "$final" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+    - name: Upload report artifact
+      if: ${{ inputs.artifact-name != '' }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ inputs.out }}
+        if-no-files-found: warn

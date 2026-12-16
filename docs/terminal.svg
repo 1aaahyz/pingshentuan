@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="668" viewBox="0 0 1000 668" font-family="'SF Mono','Cascadia Code','JetBrains Mono',Consolas,'Courier New',monospace" font-size="13.5">
+  <defs>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d1d1f"/>
+      <stop offset="1" stop-color="#111113"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a84ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#5e5ce6" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="998" height="666" rx="20" fill="#f5f5f7"/>
+  <rect x="16" y="14" width="968" height="640" rx="16" fill="url(#glow)"/>
+  <rect x="16" y="14" width="968" height="640" rx="16" fill="url(#win)" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+  <circle cx="44" cy="40" r="6.5" fill="#ff5f57"/>
+  <circle cx="66" cy="40" r="6.5" fill="#febc2e"/>
+  <circle cx="88" cy="40" r="6.5" fill="#28c840"/>
+  <text x="500" y="44" fill="#8e8e93" font-size="12" text-anchor="middle">pingshentuan — 评审团</text>
+  <line x1="16" y1="60" x2="984" y2="60" stroke="rgba(255,255,255,0.08)"/>
+
+  <!-- 1 -->
+  <text x="44" y="90"><tspan fill="#30d158">$</tspan><tspan fill="#f5f5f7" font-weight="700"> pingshentuan review 我的方案.md</tspan></text>
+  <!-- 2 -->
+  <text x="44" y="112"><tspan fill="#f5f5f7" font-weight="700">评审团 v0.3.0</tspan><tspan fill="#6e6e73"> · 文档：我的方案.md（4,120 字）《校园二手书 · 需求文档》</tspan></text>
+  <text x="44" y="134" fill="#a1a1a6">评审：DeepSeek、Qwen、Kimi　主席：DeepSeek　轮次：2　语言：zh</text>
+  <!-- stages -->
+  <text x="44" y="162" fill="#f5f5f7" font-weight="700">① 独立评审（3 个模型）</text>
+  <text x="44" y="184"><tspan fill="#30d158">  ✓</tspan><tspan fill="#f5f5f7"> DeepSeek </tspan><tspan fill="#6e6e73">(deepseek-chat)</tspan><tspan fill="#6e6e73"> · 21.4s</tspan></text>
+  <text x="44" y="206"><tspan fill="#30d158">  ✓</tspan><tspan fill="#f5f5f7"> Qwen </tspan><tspan fill="#6e6e73">(qwen-plus) · 9.8s</tspan></text>
+  <text x="44" y="228"><tspan fill="#30d158">  ✓</tspan><tspan fill="#f5f5f7"> Kimi </tspan><tspan fill="#6e6e73">(moonshot-v1-auto) · 14.2s</tspan></text>
+  <text x="44" y="254" fill="#f5f5f7" font-weight="700">② 交叉质疑（匿名互评）</text>
+  <text x="44" y="276"><tspan fill="#30d158">  ✓</tspan><tspan fill="#f5f5f7"> DeepSeek · 15.1s　Qwen · 8.6s　Kimi · 10.3s</tspan></text>
+  <text x="44" y="302" fill="#f5f5f7" font-weight="700">③ 主席汇总（DeepSeek）</text>
+  <text x="44" y="324"><tspan fill="#30d158">  ✓</tspan><tspan fill="#f5f5f7"> DeepSeek </tspan><tspan fill="#6e6e73">(deepseek-chat) · 26.7s</tspan></text>
+  <!-- summary -->
+  <text x="44" y="354" fill="#f5f5f7" font-weight="700">评审团速览</text>
+  <text x="44" y="376"><tspan fill="#a1a1a6">  主席结论  </tspan><tspan fill="#ffb340" font-weight="700">revise</tspan><tspan fill="#f5f5f7">　共识问题 3/5（共识率 60%）　分歧 1　行动项 5</tspan></text>
+  <text x="44" y="398" fill="#86868b">  评审发现  DeepSeek P0×2 P1×3 P2×1　Qwen P0×1 P1×4 P2×2　Kimi P0×2 P1×2 P2×2</text>
+  <!-- output -->
+  <text x="44" y="428"><tspan fill="#30d158" font-weight="700">报告已生成：</tspan><tspan fill="#f5f5f7">reports/我的方案-20261216-183000/final-review.md</tspan></text>
+  <text x="44" y="450" fill="#64b5ff">  ├─ report.html · final-review.docx   可视化报告 / Word 文档</text>
+  <text x="44" y="472" fill="#86868b">  ├─ final-review.md   合并评审意见</text>
+  <text x="44" y="494" fill="#86868b">  ├─ reviews/ · critiques/ · 00-input.md · meta.json</text>
+  <!-- follow-up -->
+  <text x="44" y="526"><tspan fill="#30d158">$</tspan><tspan fill="#f5f5f7"> pingshentuan review 修改稿.md --follow-up reports/我的方案-20261216-183000</tspan></text>
+  <text x="44" y="548" fill="#f5f5f7" font-weight="700">① 复审（逐条核销上轮问题，3 个模型）</text>
+  <text x="44" y="570"><tspan fill="#30d158">  ✓</tspan><tspan fill="#f5f5f7"> 复审核销　已解决 3 · 部分解决 1 · 未解决 1（解决率 70%）</tspan></text>
+  <text x="44" y="592" fill="#86868b">  ✓ 主席结论 pass　共识问题 0/1　新发现问题 1　行动项 2</text>
+
+  <!-- footer hint -->
+  <text x="44" y="630" fill="#6e6e73" font-size="12">零依赖 · 任意 OpenAI 兼容接口 · MCP / CLI / Node 库 / GitHub Action</text>
+  <text x="956" y="630" fill="#6e6e73" font-size="12" text-anchor="end">github.com/1aaahyz/pingshentuan</text>
+</svg>

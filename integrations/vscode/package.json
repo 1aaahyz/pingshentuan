@@ -1,0 +1,79 @@
+{
+  "name": "pingshentuan-vscode",
+  "displayName": "评审团 Pingshentuan",
+  "description": "用多模型评审团评审 / 复审当前 Markdown 文件，生成 HTML / Word 报告",
+  "version": "0.1.0",
+  "publisher": "1aaahyz",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:pingshentuan.review",
+    "onCommand:pingshentuan.followUp",
+    "onCommand:pingshentuan.openLatestReport"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pingshentuan.review",
+        "title": "评审团：评审当前文件"
+      },
+      {
+        "command": "pingshentuan.followUp",
+        "title": "评审团：复审当前文件（对比最近一次报告）"
+      },
+      {
+        "command": "pingshentuan.openLatestReport",
+        "title": "评审团：打开最近一次报告"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "pingshentuan.review",
+          "when": "resourceExtname == .md",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "评审团 Pingshentuan",
+      "properties": {
+        "pingshentuan.cliScript": {
+          "type": "string",
+          "default": "",
+          "description": "pingshentuan/bin/pingshentuan.js 的绝对路径（推荐；留空则直接执行 pingshentuan 命令）"
+        },
+        "pingshentuan.nodePath": {
+          "type": "string",
+          "default": "node",
+          "description": "运行 CLI 脚本使用的 node"
+        },
+        "pingshentuan.cliCommand": {
+          "type": "string",
+          "default": "pingshentuan",
+          "description": "cliScript 留空时直接执行的命令"
+        },
+        "pingshentuan.configPath": {
+          "type": "string",
+          "default": "",
+          "description": "council.config.json 路径（相对工作区根目录或绝对路径）"
+        },
+        "pingshentuan.outDir": {
+          "type": "string",
+          "default": "评审团报告",
+          "description": "报告输出目录（相对工作区根目录或绝对路径）"
+        },
+        "pingshentuan.extraArgs": {
+          "type": "string",
+          "default": "",
+          "description": "追加到 review 后面的额外参数，如 --template prd --rounds 2"
+        }
+      }
+    }
+  }
+}

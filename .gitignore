@@ -1,0 +1,14 @@
+node_modules/
+reports/
+.tmp-reports/
+.tmp-*/
+.env
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+.pingshentuan-cache/
+*.tgz
+desktop/node_modules/
+desktop/dist/
+desktop/.build/

@@ -1,0 +1,364 @@
+{
+  "tool": "pingshentuan",
+  "version": "0.4.0",
+  "demo": true,
+  "startedAt": "2026-12-16T09:46:51.917Z",
+  "finishedAt": "2026-12-16T09:46:51.929Z",
+  "resumedAt": [],
+  "document": {
+    "name": "demo-doc.md",
+    "title": "「校园二手书」小程序需求文档（v0.1 草稿）",
+    "chars": 368,
+    "truncated": false,
+    "chunked": false,
+    "images": [],
+    "sha256": "5780ab7e7f5e8aadff97a7aa69469f2f517987b07ef74bb89ae8942a800b01ed"
+  },
+  "options": {
+    "rounds": 2,
+    "temperature": 0.3,
+    "maxTokens": 4096,
+    "timeoutMs": 180000,
+    "retries": 2,
+    "lang": "zh",
+    "template": "general",
+    "focus": [],
+    "html": true,
+    "docx": true,
+    "lint": true,
+    "currency": "USD",
+    "budget": null
+  },
+  "chairman": "模拟主席",
+  "followUp": null,
+  "cache": {
+    "enabled": false,
+    "hits": 0
+  },
+  "lint": {
+    "stats": {
+      "chars": 368,
+      "lines": 38,
+      "headings": 8,
+      "paragraphs": 5,
+      "listItems": 10,
+      "tables": 0,
+      "codeBlocks": 0
+    },
+    "findings": [
+      {
+        "level": "info",
+        "rule": "empty-section",
+        "message": "标题「「校园二手书」小程序需求文档（v0.1 草稿）」下没有内容",
+        "line": 1
+      },
+      {
+        "level": "info",
+        "rule": "placeholder",
+        "message": "第 37 行：包含疑似占位/待定内容「待定。」",
+        "line": 37
+      }
+    ]
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": true,
+    "note": "按 token 用量与参考价估算，仅供参考，以实际账单为准",
+    "total": 0,
+    "saved": 0,
+    "unknownModels": [],
+    "byStage": {},
+    "byModel": {},
+    "calls": [
+      {
+        "stage": "reviews",
+        "name": "模拟评审 A",
+        "model": "mock-reviewer-1",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "reviews",
+        "name": "模拟评审 B",
+        "model": "mock-reviewer-2",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "reviews",
+        "name": "模拟评审 C",
+        "model": "mock-reviewer-3",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "critiques",
+        "name": "模拟评审 A",
+        "model": "mock-reviewer-1",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "critiques",
+        "name": "模拟评审 B",
+        "model": "mock-reviewer-2",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "critiques",
+        "name": "模拟评审 C",
+        "model": "mock-reviewer-3",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "final",
+        "name": "模拟主席",
+        "model": "mock-chairman",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      }
+    ]
+  },
+  "stages": {
+    "reviews": [
+      {
+        "name": "模拟评审 A",
+        "model": "mock-reviewer-1",
+        "status": "ok",
+        "durationMs": 0,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "reviews/1-模拟评审-a.md",
+        "error": null,
+        "cached": false
+      },
+      {
+        "name": "模拟评审 B",
+        "model": "mock-reviewer-2",
+        "status": "ok",
+        "durationMs": 0,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "reviews/2-模拟评审-b.md",
+        "error": null,
+        "cached": false
+      },
+      {
+        "name": "模拟评审 C",
+        "model": "mock-reviewer-3",
+        "status": "ok",
+        "durationMs": 0,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "reviews/3-模拟评审-c.md",
+        "error": null,
+        "cached": false
+      }
+    ],
+    "critiques": [
+      {
+        "name": "模拟评审 A",
+        "model": "mock-reviewer-1",
+        "status": "ok",
+        "durationMs": 0,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "critiques/1-模拟评审-a.md",
+        "error": null,
+        "cached": false
+      },
+      {
+        "name": "模拟评审 B",
+        "model": "mock-reviewer-2",
+        "status": "ok",
+        "durationMs": 0,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "critiques/2-模拟评审-b.md",
+        "error": null,
+        "cached": false
+      },
+      {
+        "name": "模拟评审 C",
+        "model": "mock-reviewer-3",
+        "status": "ok",
+        "durationMs": 0,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "critiques/3-模拟评审-c.md",
+        "error": null,
+        "cached": false
+      }
+    ],
+    "final": {
+      "name": "模拟主席",
+      "model": "mock-chairman",
+      "status": "ok",
+      "durationMs": 0,
+      "usage": {
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "totalTokens": 0
+      },
+      "file": "final-review.md",
+      "error": null,
+      "cached": false
+    }
+  },
+  "stats": {
+    "generatedAt": "2026-12-16T09:46:51.929Z",
+    "reviewerFindings": [
+      {
+        "name": "模拟评审 A",
+        "parsed": true,
+        "findings": {
+          "P0": 1,
+          "P1": 1,
+          "P2": 1
+        },
+        "total": 3
+      },
+      {
+        "name": "模拟评审 B",
+        "parsed": true,
+        "findings": {
+          "P0": 1,
+          "P1": 1,
+          "P2": 1
+        },
+        "total": 3
+      },
+      {
+        "name": "模拟评审 C",
+        "parsed": true,
+        "findings": {
+          "P0": 1,
+          "P1": 1,
+          "P2": 1
+        },
+        "total": 3
+      }
+    ],
+    "chairman": {
+      "parsed": true,
+      "verdict": "revise",
+      "issueCount": 5,
+      "bySeverity": {
+        "P0": 2,
+        "P1": 2,
+        "P2": 1
+      },
+      "consensus": 3,
+      "individual": 2,
+      "consensusRate": 60,
+      "disputeCount": 1,
+      "actionCount": 5,
+      "issues": [
+        {
+          "severity": "P0",
+          "title": "目标缺少可验证的指标",
+          "location": "目标 / 背景章节",
+          "problem": "只有定性描述，没有基线、目标值与统计口径。",
+          "suggestion": "补充 1–2 个可量化指标，并写明数据来源与统计周期。",
+          "raisedBy": [
+            "模拟评审 A",
+            "模拟评审 B",
+            "模拟评审 C"
+          ]
+        },
+        {
+          "severity": "P0",
+          "title": "范围过大，缺少优先级",
+          "location": "功能 / 内容清单",
+          "problem": "所有条目并列，没有区分“必须有”和“以后再做”。",
+          "suggestion": "按 MVP 思路裁剪，只保留验证核心假设所需的 3–4 项。",
+          "raisedBy": [
+            "模拟评审 A",
+            "模拟评审 B",
+            "模拟评审 C"
+          ]
+        },
+        {
+          "severity": "P1",
+          "title": "排期与工作量不匹配",
+          "location": "进度 / 计划章节",
+          "problem": "短周期内安排了完整清单，未计入联调、测试与返工。",
+          "suggestion": "拆分里程碑并预留至少 20% 缓冲，或放宽周期。",
+          "raisedBy": [
+            "模拟评审 A",
+            "模拟评审 B",
+            "模拟评审 C"
+          ]
+        },
+        {
+          "severity": "P1",
+          "title": "风险描述停留在表面",
+          "location": "风险相关章节",
+          "problem": "只写了“还没想清楚”，没有应对方案和触发条件。",
+          "suggestion": "用“风险—概率—影响—应对”表格重写。",
+          "raisedBy": [
+            "模拟评审 A"
+          ]
+        },
+        {
+          "severity": "P2",
+          "title": "缺少验收标准与合规说明",
+          "location": "全篇",
+          "problem": "没有定义“做到什么程度算完成”，也未说明数据处理方式。",
+          "suggestion": "为每个 P0 项补充验收条件，并加一段数据与合规说明。",
+          "raisedBy": [
+            "模拟评审 B"
+          ]
+        }
+      ],
+      "disputes": [
+        {
+          "topic": "清单是否应全部砍到 3–4 项",
+          "views": "一方认为只保留核心项；另一方认为可保留清单但需标注优先级",
+          "ruling": "采纳后者：保留清单，按 P0/P1/P2 标注并写明依赖关系"
+        }
+      ],
+      "actions": [
+        "P0 为目标补充可量化指标与统计口径",
+        "P0 为清单标注优先级并裁剪出首期范围",
+        "P1 重写排期并预留缓冲",
+        "P1 将风险改写为“风险—概率—影响—应对”表",
+        "P2 补充验收标准与数据合规说明"
+      ]
+    }
+  }
+}

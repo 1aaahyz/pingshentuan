@@ -1,0 +1,266 @@
+{
+  "tool": "pingshentuan",
+  "version": "0.2.0",
+  "demo": false,
+  "startedAt": "2026-12-16T09:20:52.146Z",
+  "finishedAt": "2026-12-16T09:23:32.646Z",
+  "resumedAt": [],
+  "document": {
+    "name": "demo-doc.md",
+    "title": "「校园二手书」小程序需求文档（v0.1 草稿）",
+    "chars": 368,
+    "truncated": false,
+    "chunked": false,
+    "sha256": "5780ab7e7f5e8aadff97a7aa69469f2f517987b07ef74bb89ae8942a800b01ed"
+  },
+  "options": {
+    "rounds": 2,
+    "temperature": 0.3,
+    "maxTokens": 6000,
+    "timeoutMs": 300000,
+    "retries": 2,
+    "lang": "zh",
+    "template": "prd",
+    "focus": [
+      "metrics",
+      "feasibility"
+    ],
+    "html": true
+  },
+  "chairman": "Qwen-Plus",
+  "followUp": null,
+  "cache": {
+    "enabled": true,
+    "hits": 0
+  },
+  "stages": {
+    "reviews": [
+      {
+        "name": "Qwen-Plus",
+        "model": "qwen-plus",
+        "status": "ok",
+        "durationMs": 37665,
+        "usage": {
+          "promptTokens": 805,
+          "completionTokens": 1691,
+          "totalTokens": 2496
+        },
+        "file": "reviews/1-qwen-plus.md",
+        "error": null,
+        "cached": false
+      },
+      {
+        "name": "Qwen-Max",
+        "model": "qwen-max",
+        "status": "ok",
+        "durationMs": 25154,
+        "usage": {
+          "promptTokens": 805,
+          "completionTokens": 1029,
+          "totalTokens": 1834
+        },
+        "file": "reviews/2-qwen-max.md",
+        "error": null,
+        "cached": false
+      }
+    ],
+    "critiques": [
+      {
+        "name": "Qwen-Plus",
+        "model": "qwen-plus",
+        "status": "ok",
+        "durationMs": 22549,
+        "usage": {
+          "promptTokens": 1531,
+          "completionTokens": 927,
+          "totalTokens": 2458
+        },
+        "file": "critiques/1-qwen-plus.md",
+        "error": null,
+        "cached": false
+      },
+      {
+        "name": "Qwen-Max",
+        "model": "qwen-max",
+        "status": "ok",
+        "durationMs": 9109,
+        "usage": {
+          "promptTokens": 2193,
+          "completionTokens": 371,
+          "totalTokens": 2564
+        },
+        "file": "critiques/2-qwen-max.md",
+        "error": null,
+        "cached": false
+      }
+    ],
+    "final": {
+      "name": "Qwen-Plus",
+      "model": "qwen-plus",
+      "status": "ok",
+      "durationMs": 100269,
+      "usage": {
+        "promptTokens": 4917,
+        "completionTokens": 4531,
+        "totalTokens": 9448
+      },
+      "file": "final-review.md",
+      "error": null,
+      "cached": false
+    }
+  },
+  "stats": {
+    "generatedAt": "2026-12-16T09:23:32.646Z",
+    "reviewerFindings": [
+      {
+        "name": "Qwen-Plus",
+        "parsed": true,
+        "findings": {
+          "P0": 3,
+          "P1": 2,
+          "P2": 0
+        },
+        "total": 5
+      },
+      {
+        "name": "Qwen-Max",
+        "parsed": true,
+        "findings": {
+          "P0": 3,
+          "P1": 2,
+          "P2": 1
+        },
+        "total": 6
+      }
+    ],
+    "chairman": {
+      "parsed": true,
+      "verdict": "revise",
+      "issueCount": 8,
+      "bySeverity": {
+        "P0": 4,
+        "P1": 2,
+        "P2": 2
+      },
+      "consensus": 5,
+      "individual": 3,
+      "consensusRate": 63,
+      "disputeCount": 3,
+      "actionCount": 8,
+      "issues": [
+        {
+          "severity": "P0",
+          "title": "目标用户未收窄，无典型场景与画像支撑",
+          "location": "第2节 / '所有在校大学生'",
+          "problem": "覆盖全国4000万大学生，未按年级、专业、校区、交易动机等维度收束，导致功能设计、风控策略、推广路径全部失焦",
+          "suggestion": "明确MVP目标用户为'XX大学大一至大三本科生，以教材交易为主，集中在9月开学季与6月期末季'；补充2个典型用户故事（例：大一新生需精准获取指定版本教材；考研生需匹配本校备考群体）",
+          "raisedBy": [
+            "Qwen-Plus",
+            "Qwen-Max"
+          ]
+        },
+        {
+          "severity": "P0",
+          "title": "核心目标不可量化，无基线、目标值与统计口径",
+          "location": "第4节 / '希望三个月内快速上线，成为校园里最受欢迎的二手书平台'",
+          "problem": "'最受欢迎'无定义、无当前基线、无验收阈值，无法衡量成败，更无法驱动迭代",
+          "suggestion": "重写为SMART目标，例如：'上线30天内在XX大学达成：① 注册用户≥2000人（基线：校内二手书QQ群成员1800人）；② 有效书籍发布量≥1500本（含ISBN+版本号+课程标签）；③ 支付成功订单≥300单（统计口径：微信支付成功且72小时内未退款）'",
+          "raisedBy": [
+            "Qwen-Plus",
+            "Qwen-Max"
+          ]
+        },
+        {
+          "severity": "P0",
+          "title": "功能范围未分级，MVP边界完全缺失",
+          "location": "第3节 / 全部8项功能并列罗列",
+          "problem": "将高成本、非闭环、无数据基础的功能（推荐算法、排行榜、积分商城）与基础交易功能同等列出，导致资源错配与交付失败风险",
+          "suggestion": "按三级强制分类：'必须有（MVP）'仅保留5项：① 学籍绑定发布（含ISBN+版本号+课程标签）；② 多维搜索（书名/ISBN/课程/年级）；③ 即时通讯（限同校用户）；④ 订单中心（含状态机）；⑤ 基础评价（单向、不可删改）。其余全部移入V1/V2附录",
+          "raisedBy": [
+            "Qwen-Plus",
+            "Qwen-Max"
+          ]
+        },
+        {
+          "severity": "P0",
+          "title": "数据安全与隐私保护未单列合规要求",
+          "location": "全文未声明",
+          "problem": "未覆盖《个人信息保护法》《微信小程序内容安全规范》要求，存在用户授权、支付信息存储、教材版权页上传等重大合规缺口",
+          "suggestion": "在风险章节单列'数据合规'子项：① 学号/手机号收集需明示目的并获单独授权；② 支付信息不得本地存储，须直连微信支付API；③ 教材图片含教辅版权页时，增加'上传者承诺不侵犯著作权'弹窗确认",
+          "raisedBy": [
+            "Qwen-Max"
+          ]
+        },
+        {
+          "severity": "P1",
+          "title": "核心交易流程未闭环，缺失状态机与异常处理规则",
+          "location": "全文未定义任何业务流程",
+          "problem": "未描述'发布→发现→沟通→意向→支付→交付→评价'全链路，缺少关键状态与高频异常处理逻辑",
+          "suggestion": "补充核心交易流程图及状态机说明，明确至少3类异常规则（例：'买家付款后48小时未确认收货，系统自动确认并释放资金'；'卖家72小时内未响应咨询，该商品自动置灰并推送提醒'）",
+          "raisedBy": [
+            "Qwen-Plus",
+            "Qwen-Max"
+          ]
+        },
+        {
+          "severity": "P1",
+          "title": "风险识别流于表面，未拆解真实落地障碍",
+          "location": "第5节 / '目前还没有想清楚推广方式和盈利模式...'",
+          "problem": "将'没想清楚'列为风险，而非识别具体卡点（如微信类目资质、高校支付备案、ISBN识别率低）",
+          "suggestion": "按技术/运营/合规/资源四类拆解风险，每项注明概率、影响、应对预案（例：'合规风险：微信二手类目资质审核需5–7工作日——应对：进度首项启动企业注册，MVP期用学号验证+白名单规避公开交易属性'）",
+          "raisedBy": [
+            "Qwen-Plus",
+            "Qwen-Max"
+          ]
+        },
+        {
+          "severity": "P2",
+          "title": "预算与成本构成真空，但当前阶段应聚焦卡点而非数字",
+          "location": "第7节 / '预算：待定'",
+          "problem": "v0.1阶段谈人力/技术成本明细为时尚早，更关键的是识别硬约束（如微信支付资质、云开发额度、教务系统API授权）",
+          "suggestion": "删除'待定'，改为'成本卡点清单'：① 微信支付商户号需企业资质；② 小程序类目'二手商品交易'需营业执照及承诺书；③ 云开发数据库读写峰值预估；④ 教务系统API需校IT部门书面授权",
+          "raisedBy": [
+            "Qwen-Plus"
+          ]
+        },
+        {
+          "severity": "P2",
+          "title": "交付方案误导向'物流跟踪'，违背校园场景本质",
+          "location": "Qwen-Max原P1建议",
+          "problem": "校园二手书以面交/短距自提为主，强推物流API将增加成本、延长排期、引入履约风险，且无真实需求",
+          "suggestion": "将'物流跟踪'修正为'交付方式选择（面交/快递）+ 状态标记（已约/已交/已收）'，禁止接入第三方物流API",
+          "raisedBy": [
+            "Qwen-Plus"
+          ]
+        }
+      ],
+      "disputes": [
+        {
+          "topic": "是否需补'物流跟踪'功能",
+          "views": "Qwen-Max认为属P1必补；Qwen-Plus反对，主张改为交付方式+状态标记",
+          "ruling": "采纳Qwen-Plus。校园二手书交付半径通常＜500米，接入物流API违背轻量逻辑，必须修正为交付方式选择与状态标记"
+        },
+        {
+          "topic": "'用户体验设计'是否属于PRD范畴",
+          "views": "Qwen-Max提出应增加界面/交互设计内容；Qwen-Plus未提及",
+          "ruling": "驳回。PRD只定义'做什么'与'做到什么程度'，UI/UX属原型与设计规范文档范畴。可在验收标准中补充交互性能要求（如加载延迟≤800ms）"
+        },
+        {
+          "topic": "'数据安全与隐私保护'是否为P0风险",
+          "views": "Qwen-Max列为遗漏项；Qwen-Plus已在合规遗漏中涵盖但未单列",
+          "ruling": "升为P0，合并至合规风险。必须单列'数据合规'子项，覆盖授权、支付、版权三大缺口"
+        }
+      ],
+      "actions": [
+        "P0 明确MVP目标用户画像与2个典型用户故事，收窄至单一高校、年级段、交易场景",
+        "P0 重写目标为SMART格式，含基线、目标值、明确定义的统计口径（如'支付成功订单'指微信支付接口返回success且无72h内退款）",
+        "P0 按三级（必须有/V1/V2）重构核心功能列表，删除'推荐算法''校园排行榜''积分商城'，MVP仅保留5项闭环功能",
+        "P0 补充'数据合规'子项：学号/手机号授权机制、支付信息直连规范、教材图片版权提示弹窗",
+        "P1 补充核心交易流程图与状态机，定义3类高频异常处理规则（超时确认、未响应置灰、描述不符举证流程）",
+        "P1 重写风险章节，按技术/运营/合规/资源四类拆解，每项含概率、影响、具体应对（如微信类目资质5–7日前置启动）",
+        "P2 新增'成本卡点清单'：微信支付企业资质、二手类目审核、云开发峰值预估、教务系统API授权要求",
+        "P2 将'物流跟踪'修正为'交付方式选择（面交/快递）+ 状态标记（已约/已交/已收）'"
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+name: 功能建议
+description: 提出新功能、新预设或改进建议
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么问题？
+      description: 请描述使用场景与痛点，而不是直接给出实现方案
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你期望的方案
+      description: 可以是命令示例、配置片段或输出示意
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 考虑过的替代方案
+      description: 目前你是怎么绕过这个问题的？
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及模块
+      options:
+        - 评审流程 / 提示词
+        - 评审模板 / 维度
+        - 复审模式 (--follow-up)
+        - 断点续跑 / 缓存
+        - 长文档分块
+        - 可视化报告 report.html
+        - MCP Server / 智能体接入
+        - 模型预设
+        - CLI 体验
+        - GitHub Action
+        - 文档
+        - 其他

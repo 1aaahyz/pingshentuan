@@ -1,0 +1,72 @@
+{
+  "name": "pingshentuan",
+  "version": "0.14.0",
+  "description": "评审团 — 多个大模型独立评审、匿名交叉质疑、主席汇总；支持复审、双稿对比、共识度统计、费用预估、HTML/Word 报告、图片与 .docx 输入、Web 控制台、MCP / HTTP / GitHub Action 与 Obsidian/VS Code 集成（零依赖）",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "pingshentuan": "bin/pingshentuan.js",
+    "pst": "bin/pingshentuan.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "templates",
+    "docs",
+    "integrations",
+    "action.yml",
+    "CHANGELOG.md",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "examples/demo-doc.md",
+    "examples/demo-doc-v2.md",
+    "examples/sample-report",
+    "examples/sample-report-en",
+    "examples/sample-followup-report",
+    "examples/qwen-council-sample"
+  ],
+  "scripts": {
+    "test": "node --test tests/",
+    "demo": "node bin/pingshentuan.js review examples/demo-doc.md --demo --out .tmp-reports"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "review",
+    "council",
+    "multi-model",
+    "mcp",
+    "mcp-server",
+    "cli",
+    "follow-up",
+    "html-report",
+    "docx",
+    "vision",
+    "multimodal",
+    "openai-compatible",
+    "deepseek",
+    "qwen",
+    "kimi",
+    "ollama",
+    "文档评审",
+    "多模型",
+    "评审团"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1aaahyz/pingshentuan.git"
+  },
+  "homepage": "https://github.com/1aaahyz/pingshentuan#readme",
+  "bugs": {
+    "url": "https://github.com/1aaahyz/pingshentuan/issues"
+  },
+  "license": "MIT"
+}

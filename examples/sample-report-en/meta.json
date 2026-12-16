@@ -1,0 +1,364 @@
+{
+  "tool": "pingshentuan",
+  "version": "0.4.0",
+  "demo": true,
+  "startedAt": "2026-12-16T09:46:52.027Z",
+  "finishedAt": "2026-12-16T09:46:52.039Z",
+  "resumedAt": [],
+  "document": {
+    "name": "demo-doc.md",
+    "title": "「校园二手书」小程序需求文档（v0.1 草稿）",
+    "chars": 368,
+    "truncated": false,
+    "chunked": false,
+    "images": [],
+    "sha256": "5780ab7e7f5e8aadff97a7aa69469f2f517987b07ef74bb89ae8942a800b01ed"
+  },
+  "options": {
+    "rounds": 2,
+    "temperature": 0.3,
+    "maxTokens": 4096,
+    "timeoutMs": 180000,
+    "retries": 2,
+    "lang": "en",
+    "template": "general",
+    "focus": [],
+    "html": true,
+    "docx": true,
+    "lint": true,
+    "currency": "USD",
+    "budget": null
+  },
+  "chairman": "Mock Chair",
+  "followUp": null,
+  "cache": {
+    "enabled": false,
+    "hits": 0
+  },
+  "lint": {
+    "stats": {
+      "chars": 368,
+      "lines": 38,
+      "headings": 8,
+      "paragraphs": 5,
+      "listItems": 10,
+      "tables": 0,
+      "codeBlocks": 0
+    },
+    "findings": [
+      {
+        "level": "info",
+        "rule": "empty-section",
+        "message": "标题「「校园二手书」小程序需求文档（v0.1 草稿）」下没有内容",
+        "line": 1
+      },
+      {
+        "level": "info",
+        "rule": "placeholder",
+        "message": "第 37 行：包含疑似占位/待定内容「待定。」",
+        "line": 37
+      }
+    ]
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": true,
+    "note": "按 token 用量与参考价估算，仅供参考，以实际账单为准",
+    "total": 0,
+    "saved": 0,
+    "unknownModels": [],
+    "byStage": {},
+    "byModel": {},
+    "calls": [
+      {
+        "stage": "reviews",
+        "name": "Mock Reviewer A",
+        "model": "mock-reviewer-1",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "reviews",
+        "name": "Mock Reviewer B",
+        "model": "mock-reviewer-2",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "reviews",
+        "name": "Mock Reviewer C",
+        "model": "mock-reviewer-3",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "critiques",
+        "name": "Mock Reviewer A",
+        "model": "mock-reviewer-1",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "critiques",
+        "name": "Mock Reviewer B",
+        "model": "mock-reviewer-2",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "critiques",
+        "name": "Mock Reviewer C",
+        "model": "mock-reviewer-3",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      },
+      {
+        "stage": "final",
+        "name": "Mock Chair",
+        "model": "mock-chairman",
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "cost": null,
+        "cached": false
+      }
+    ]
+  },
+  "stages": {
+    "reviews": [
+      {
+        "name": "Mock Reviewer A",
+        "model": "mock-reviewer-1",
+        "status": "ok",
+        "durationMs": 1,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "reviews/1-mock-reviewer-a.md",
+        "error": null,
+        "cached": false
+      },
+      {
+        "name": "Mock Reviewer B",
+        "model": "mock-reviewer-2",
+        "status": "ok",
+        "durationMs": 1,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "reviews/2-mock-reviewer-b.md",
+        "error": null,
+        "cached": false
+      },
+      {
+        "name": "Mock Reviewer C",
+        "model": "mock-reviewer-3",
+        "status": "ok",
+        "durationMs": 0,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "reviews/3-mock-reviewer-c.md",
+        "error": null,
+        "cached": false
+      }
+    ],
+    "critiques": [
+      {
+        "name": "Mock Reviewer A",
+        "model": "mock-reviewer-1",
+        "status": "ok",
+        "durationMs": 0,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "critiques/1-mock-reviewer-a.md",
+        "error": null,
+        "cached": false
+      },
+      {
+        "name": "Mock Reviewer B",
+        "model": "mock-reviewer-2",
+        "status": "ok",
+        "durationMs": 0,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "critiques/2-mock-reviewer-b.md",
+        "error": null,
+        "cached": false
+      },
+      {
+        "name": "Mock Reviewer C",
+        "model": "mock-reviewer-3",
+        "status": "ok",
+        "durationMs": 0,
+        "usage": {
+          "promptTokens": 0,
+          "completionTokens": 0,
+          "totalTokens": 0
+        },
+        "file": "critiques/3-mock-reviewer-c.md",
+        "error": null,
+        "cached": false
+      }
+    ],
+    "final": {
+      "name": "Mock Chair",
+      "model": "mock-chairman",
+      "status": "ok",
+      "durationMs": 0,
+      "usage": {
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "totalTokens": 0
+      },
+      "file": "final-review.md",
+      "error": null,
+      "cached": false
+    }
+  },
+  "stats": {
+    "generatedAt": "2026-12-16T09:46:52.039Z",
+    "reviewerFindings": [
+      {
+        "name": "Mock Reviewer A",
+        "parsed": true,
+        "findings": {
+          "P0": 1,
+          "P1": 1,
+          "P2": 1
+        },
+        "total": 3
+      },
+      {
+        "name": "Mock Reviewer B",
+        "parsed": true,
+        "findings": {
+          "P0": 1,
+          "P1": 1,
+          "P2": 1
+        },
+        "total": 3
+      },
+      {
+        "name": "Mock Reviewer C",
+        "parsed": true,
+        "findings": {
+          "P0": 1,
+          "P1": 1,
+          "P2": 1
+        },
+        "total": 3
+      }
+    ],
+    "chairman": {
+      "parsed": true,
+      "verdict": "revise",
+      "issueCount": 5,
+      "bySeverity": {
+        "P0": 2,
+        "P1": 2,
+        "P2": 1
+      },
+      "consensus": 3,
+      "individual": 2,
+      "consensusRate": 60,
+      "disputeCount": 1,
+      "actionCount": 5,
+      "issues": [
+        {
+          "severity": "P0",
+          "title": "Goals lack verifiable metrics",
+          "location": "Goals / background",
+          "problem": "Only qualitative wording; no baseline, target or measurement method.",
+          "suggestion": "Add 1–2 measurable metrics with data source and cadence.",
+          "raisedBy": [
+            "Mock Reviewer A",
+            "Mock Reviewer B",
+            "Mock Reviewer C"
+          ]
+        },
+        {
+          "severity": "P0",
+          "title": "Scope is too broad and unprioritized",
+          "location": "Feature / content list",
+          "problem": "All items look equal; must-have vs. later is not separated.",
+          "suggestion": "Trim to the 3–4 items needed to validate the core hypothesis.",
+          "raisedBy": [
+            "Mock Reviewer A",
+            "Mock Reviewer B",
+            "Mock Reviewer C"
+          ]
+        },
+        {
+          "severity": "P1",
+          "title": "Schedule does not match the workload",
+          "location": "Timeline / plan",
+          "problem": "A full list is crammed into a very short cycle without testing or rework time.",
+          "suggestion": "Split milestones and reserve at least 20% buffer.",
+          "raisedBy": [
+            "Mock Reviewer A",
+            "Mock Reviewer B",
+            "Mock Reviewer C"
+          ]
+        },
+        {
+          "severity": "P1",
+          "title": "Risks are listed without judgement",
+          "location": "Risks section",
+          "problem": "No mitigations or trigger conditions are given.",
+          "suggestion": "Rewrite as a risk / likelihood / impact / mitigation table.",
+          "raisedBy": [
+            "Mock Reviewer A"
+          ]
+        },
+        {
+          "severity": "P2",
+          "title": "Acceptance criteria and compliance notes are missing",
+          "location": "Whole document",
+          "problem": "“Done” is undefined and data handling is not addressed.",
+          "suggestion": "Add acceptance criteria per P0 item and a short data & compliance note.",
+          "raisedBy": [
+            "Mock Reviewer B"
+          ]
+        }
+      ],
+      "disputes": [
+        {
+          "topic": "Should the list be cut to 3–4 items?",
+          "views": "One side says keep only the core items; the other says keep the list but mark priorities",
+          "ruling": "Adopt the latter: keep the list, label P0/P1/P2 and state dependencies"
+        }
+      ],
+      "actions": [
+        "P0 Add measurable goals and measurement method",
+        "P0 Prioritize the list and cut a first-release scope",
+        "P1 Rewrite the schedule with buffer",
+        "P1 Turn risks into a mitigation table",
+        "P2 Add acceptance criteria and compliance notes"
+      ]
+    }
+  }
+}

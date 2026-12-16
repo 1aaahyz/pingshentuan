@@ -1,0 +1,18 @@
+{
+  "reviewers": [
+    { "preset": "deepseek" },
+    { "preset": "qwen" },
+    { "preset": "kimi" }
+  ],
+  "chairman": "DeepSeek",
+  "options": {
+    "rounds": 2,
+    "temperature": 0.3,
+    "maxTokens": 4096,
+    "timeoutMs": 180000,
+    "retries": 2,
+    "maxInputChars": 60000,
+    "lang": "zh",
+    "template": "general"
+  }
+}
