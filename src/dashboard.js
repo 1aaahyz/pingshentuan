@@ -239,10 +239,10 @@ const CLIENT_JS = `
       '<span class="pill">' + esc(payload.run) + '</span></div>' +
       stats +
       '<div class="actions">' +
-        '<a class="btn primary" style="text-decoration:none" target="_blank" rel="noopener" href="/api/reports/' + run + '/html">打开可视化报告</a>' +
-        '<a class="btn ghost" style="text-decoration:none" href="/api/reports/' + run + '/export?format=docx">下载 Word</a>' +
-        '<a class="btn ghost" style="text-decoration:none" href="/api/reports/' + run + '/export?format=md">下载 Markdown</a>' +
-        '<a class="btn ghost" style="text-decoration:none" href="/api/reports/' + run + '/export?format=html">下载 HTML</a>' +
+        '<a class="btn primary" style="text-decoration:none" target="_blank" rel="noopener" href="/api/reports/' + encodeURIComponent(run) + '/html">打开可视化报告</a>' +
+        '<a class="btn ghost" style="text-decoration:none" href="/api/reports/' + encodeURIComponent(run) + '/export?format=docx">下载 Word</a>' +
+        '<a class="btn ghost" style="text-decoration:none" href="/api/reports/' + encodeURIComponent(run) + '/export?format=md">下载 Markdown</a>' +
+        '<a class="btn ghost" style="text-decoration:none" href="/api/reports/' + encodeURIComponent(run) + '/export?format=html">下载 HTML</a>' +
       '</div>' +
       '<details><summary>查看合并评审意见原文</summary><pre class="preview">' + esc(payload.finalReview || "") + '</pre></details>';
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -328,9 +328,9 @@ const CLIENT_JS = `
         (r.reviewers && r.reviewers.length ? ' · ' + r.reviewers.length + ' 位评审' : "") + '</div></div>' +
         '<div class="chips">' + tags + '</div>' +
         '<div class="report-links">' +
-          '<a target="_blank" rel="noopener" href="/api/reports/' + run + '/html">查看报告</a>' +
-          '<a href="/api/reports/' + run + '/export?format=docx">Word</a>' +
-          '<a href="/api/reports/' + run + '/export?format=md">MD</a>' +
+          '<a target="_blank" rel="noopener" href="/api/reports/' + encodeURIComponent(run) + '/html">查看报告</a>' +
+          '<a href="/api/reports/' + encodeURIComponent(run) + '/export?format=docx">Word</a>' +
+          '<a href="/api/reports/' + encodeURIComponent(run) + '/export?format=md">MD</a>' +
         '</div></li>';
     }).join("");
   }

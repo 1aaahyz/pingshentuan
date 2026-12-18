@@ -335,6 +335,8 @@ export function collectZip(zipPath, options = {}) {
   const builder = createBuilder(opts);
   let plannedFiles = 0;
   let plannedTextBytes = 0;
+  let plannedImageCount = 0;
+  let plannedImageBytes = 0;
   let entries;
   try {
     entries = readZip(fs.readFileSync(abs), {
@@ -345,10 +347,12 @@ export function collectZip(zipPath, options = {}) {
         if (isUnsafeEntryName(rel) || shouldSkipPath(rel)) return false;
         const ext = path.posix.extname(rel).toLowerCase();
         if (IMAGE_EXTS.has(ext)) {
-          if (info.size > opts.maxImageBytes) {
+          if (info.size > opts.maxImageBytes || plannedImageCount >= opts.maxImages || plannedImageBytes + info.size > opts.maxImageBytes * opts.maxImages) {
             builder.state.skippedLimit++;
             return false;
           }
+          plannedImageCount++;
+          plannedImageBytes += info.size;
           return true;
         }
         if (ext === ".docx" || HTML_EXTS.has(ext) || COLLECTION_TEXT_EXTS.has(ext)) {

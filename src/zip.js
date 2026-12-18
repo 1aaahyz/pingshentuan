@@ -114,7 +114,21 @@ export function readZip(buffer, { filter = null, maxEntryBytes = 0 } = {}) {
     const extraLen = buf.readUInt16LE(pos + 30);
     const commentLen = buf.readUInt16LE(pos + 32);
     const localOffset = buf.readUInt32LE(pos + 42);
-    const name = buf.subarray(pos + 46, pos + 46 + nameLen).toString("utf8");
+    const nameFlag = buf.readUInt16LE(pos + 8); // general purpose flag
+    const nameRaw = buf.subarray(pos + 46, pos + 46 + nameLen);
+    // B1: check UTF-8 flag (bit 11); if not set, use GBK (local codepage on Chinese Windows)
+    let name;
+    if (nameFlag & 0x0800) {
+      name = nameRaw.toString("utf8");
+    } else {
+      // 未置位：优先按 UTF-8 严格校验（部分工具写 UTF-8 但不设标志位），
+      // 校验失败再按 GBK 兜底（中文 Windows 压缩工具的本地代码页）。
+      try {
+        name = new TextDecoder("utf-8", { fatal: true }).decode(nameRaw);
+      } catch {
+        name = new TextDecoder("gbk").decode(nameRaw);
+      }
+    }
     pos += 46 + nameLen + extraLen + commentLen;
     // 可选过滤：被跳过的条目不会解压（既省内存也避免压缩炸弹）
     if (typeof filter === "function" && !filter(name, { size: uncompSize, method })) continue;

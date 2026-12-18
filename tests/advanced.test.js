@@ -262,6 +262,51 @@ test("renderReportHtml escapes every user-controlled field", () => {
   assert.match(html, /<strong>safe<\/strong>/);
 });
 
+test("renderReportHtml includes consensus SVG chart when stats has issues", () => {
+  const html = renderReportHtml({
+    meta: { demo: false, chairman: "Chair", document: { name: "test.md", title: "Test", sha256: "abc" }, stages: { reviews: [] }, options: {} },
+    finalMarkdown: "# Test",
+    reviews: [],
+    critiques: [],
+    stats: {
+      chairman: {
+        parsed: true,
+        verdict: "revise",
+        consensus: 3,
+        disputeCount: 2,
+        issueCount: 5,
+        actionCount: 4,
+        consensusRate: 60,
+        issues: [
+          { title: "问题一", raisedBy: ["评审A", "评审B", "评审C"] },
+          { title: "问题二", raisedBy: ["评审A", "评审B"] },
+          { title: "问题三", raisedBy: ["评审A"] },
+          { title: "问题四", raisedBy: ["评审B", "评审C"] },
+          { title: "问题五", raisedBy: ["评审C"] },
+        ],
+      },
+    },
+  });
+  assert.ok(html.includes("consensus-chart"), "should render consensus chart section");
+  assert.ok(html.includes("<svg"), "should include SVG elements");
+  assert.ok(html.includes("共识分布") || html.includes("Consensus distribution"), "should have chart title");
+  assert.ok(html.includes("柱状图") || html.includes("bar"), "should have bar chart explanation");
+  assert.ok(!html.includes("NaN"), "chart should not contain NaN");
+  assert.ok(html.includes('height="100"'), "bar for 3 reviewers should reach full height");
+  assert.ok(html.includes('cx="60"'), "donut should be centered inside its 120-wide viewBox");
+});
+
+test("renderReportHtml omits consensus chart when no issues data", () => {
+  const html = renderReportHtml({
+    meta: { demo: false, chairman: "Chair", document: { name: "test.md", title: "Test", sha256: "abc" }, stages: { reviews: [] }, options: {} },
+    finalMarkdown: "# Test",
+    reviews: [],
+    critiques: [],
+    stats: { chairman: { parsed: true, verdict: "pass", consensus: 0, disputeCount: 0, issueCount: 0, actionCount: 0, consensusRate: 0, issues: [] } },
+  });
+  assert.ok(!html.includes("consensus-chart"), "should omit chart when no issues");
+});
+
 test("ollama preset: apiKeyOptional allows keyless local requests", async () => {
   const server = await startMockServer(async (record, res) => {
     jsonReply(res, "本地模型 OK");

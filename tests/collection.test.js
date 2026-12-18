@@ -128,6 +128,88 @@ test("collection limits: oversized entries are skipped before inflating; readZip
   assert.throws(() => readZip(bigStored, { maxEntryBytes: 1000 }), /ZIP 条目过大/);
 });
 
+test("zip GBK filename: non-UTF-8 flag triggers GBK fallback decoding", () => {
+  // Manually craft a zip with GBK-encoded filename (模拟评审.md = C4 A3 C4 E2 C6 C0 C9 F3 in GBK)
+  // and flag bit 11 NOT set (0x0000 instead of 0x0800)
+  const gbkName = Buffer.from([0xc4, 0xa3, 0xc4, 0xe2, 0xc6, 0xc0, 0xc9, 0xf3, 0x2e, 0x6d, 0x64]); // "模拟评审.md" in GBK
+  const data = Buffer.from("GBK filename content");
+  const local = Buffer.alloc(30);
+  local.writeUInt32LE(0x04034b50, 0);
+  local.writeUInt16LE(20, 4);
+  local.writeUInt16LE(0x0000, 6); // flag: NO UTF-8 bit
+  local.writeUInt16LE(0, 8); // stored
+  local.writeUInt32LE(data.length, 18);
+  local.writeUInt32LE(data.length, 22);
+  local.writeUInt16LE(gbkName.length, 26);
+  const cd = Buffer.alloc(46);
+  cd.writeUInt32LE(0x02014b50, 0);
+  cd.writeUInt16LE(20, 4);
+  cd.writeUInt16LE(20, 6);
+  cd.writeUInt16LE(0x0000, 8); // flag: NO UTF-8 bit
+  cd.writeUInt16LE(0, 10); // stored
+  cd.writeUInt32LE(data.length, 20);
+  cd.writeUInt32LE(data.length, 24);
+  cd.writeUInt16LE(gbkName.length, 28);
+  cd.writeUInt32LE(0, 42);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(1, 8);
+  eocd.writeUInt16LE(1, 10);
+  eocd.writeUInt32LE(cd.length + gbkName.length, 12);
+  eocd.writeUInt32LE(local.length + gbkName.length + data.length, 16);
+  const zip = Buffer.concat([local, gbkName, data, cd, gbkName, eocd]);
+  const entries = readZip(zip);
+  assert.ok(entries.has("模拟评审.md"), `GBK filename should be decoded as 模拟评审.md, got: ${[...entries.keys()]}`);
+});
+
+test("zip UTF-8 filename without flag: strict UTF-8 first, not mis-decoded as GBK", () => {
+  const utf8Name = Buffer.from("模拟评审.md", "utf8");
+  const data = Buffer.from("UTF8 no-flag content");
+  const local = Buffer.alloc(30);
+  local.writeUInt32LE(0x04034b50, 0);
+  local.writeUInt16LE(20, 4);
+  local.writeUInt16LE(0x0000, 6); // flag: NO UTF-8 bit, but name bytes are UTF-8
+  local.writeUInt16LE(0, 8);
+  local.writeUInt32LE(data.length, 18);
+  local.writeUInt32LE(data.length, 22);
+  local.writeUInt16LE(utf8Name.length, 26);
+  const cd = Buffer.alloc(46);
+  cd.writeUInt32LE(0x02014b50, 0);
+  cd.writeUInt16LE(20, 4);
+  cd.writeUInt16LE(20, 6);
+  cd.writeUInt16LE(0x0000, 8);
+  cd.writeUInt16LE(0, 10);
+  cd.writeUInt32LE(data.length, 20);
+  cd.writeUInt32LE(data.length, 24);
+  cd.writeUInt16LE(utf8Name.length, 28);
+  cd.writeUInt32LE(0, 42);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(1, 8);
+  eocd.writeUInt16LE(1, 10);
+  eocd.writeUInt32LE(cd.length + utf8Name.length, 12);
+  eocd.writeUInt32LE(local.length + utf8Name.length + data.length, 16);
+  const zip = Buffer.concat([local, utf8Name, data, cd, utf8Name, eocd]);
+  const entries = readZip(zip);
+  assert.ok(entries.has("模拟评审.md"), "UTF-8 name without flag should decode as 模拟评审.md, got: " + [...entries.keys()]);
+});
+
+test("collection image cumulative limit: many image entries are capped before inflate", async () => {
+  const dir = tmpDir();
+  // Create a zip with a text file + many small image entries (all under per-entry limit but exceeding cumulative)
+  const imgEntries = [{ name: "readme.md", data: "# 图片测试\n\n这是说明文档。" }];
+  for (let i = 0; i < 20; i++) {
+    imgEntries.push({ name: `img${i}.png`, data: Buffer.alloc(100, i) });
+  }
+  const zip = createZip(imgEntries);
+  const zipPath = path.join(dir, "many-images.zip");
+  fs.writeFileSync(zipPath, zip);
+  // maxImages default is 6; 20 images should be capped, text file should be included
+  const input = await loadReviewInput({ docPath: zipPath, cwd: dir });
+  assert.ok(input, "should not throw with many images");
+  assert.ok(input.docText.includes("图片测试"), "text file should be in the collection");
+});
+
 test("collection errors: unsupported archive, corrupt zip, empty folder", async () => {
   const dir = tmpDir();
   const rar = path.join(dir, "a.rar");

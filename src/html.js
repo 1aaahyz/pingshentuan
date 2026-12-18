@@ -17,6 +17,8 @@ const UI = {
     statActionsSub: "已按优先级排序",
     statRate: "共识率",
     statRateSub: (c, t) => `${c} / ${t} 个问题由 ≥2 位评审共同提出`,
+    consensusChart: "共识分布",
+    consensusChartEmpty: "暂无结构化问题数据",
     followUpRate: "复审解决率",
     followUpRateSub: (r, p, u) => `已解决 ${r} · 部分解决 ${p} · 未解决 ${u}`,
     followUpTotal: "上轮问题",
@@ -71,6 +73,8 @@ const UI = {
     statActionsSub: "Prioritised",
     statRate: "Consensus rate",
     statRateSub: (c, t) => `${c} of ${t} issues raised by ≥2 reviewers`,
+    consensusChart: "Consensus distribution",
+    consensusChartEmpty: "No structured issue data",
     followUpRate: "Resolution rate",
     followUpRateSub: (r, p, u) => `${r} resolved · ${p} partial · ${u} unresolved`,
     followUpTotal: "Previous issues",
@@ -286,6 +290,54 @@ function statCard(ui, k, v, s) {
   return `<div class="stat"><p class="k">${esc(k)}</p><p class="v">${esc(v)}</p><p class="s">${esc(s)}</p></div>`;
 }
 
+function buildConsensusChart(stats, ui) {
+  const ch = stats?.chairman || {};
+  const issues = ch.issues || [];
+  if (!issues.length) return "";
+  // raisedBy distribution: how many reviewers raised each issue
+  // raisedBy 在真实数据中是评审名数组（stats.js 同口径）；兼容数字计数
+  const raisedCounts = issues.map((i) => (Array.isArray(i.raisedBy) ? i.raisedBy.length : Number(i.raisedBy) || 0));
+  const maxRaised = Math.max(...raisedCounts, 1);
+  const barW = 28, gap = 8, chartH = 100, baseY = chartH + 20;
+  const bars = raisedCounts.map((r, i) => {
+    const h = Math.max(2, (r / maxRaised) * chartH);
+    const x = i * (barW + gap) + 10;
+    return `<rect x="${x}" y="${baseY - h}" width="${barW}" height="${h}" rx="3" fill="#5b8cff" opacity="${0.4 + 0.6 * (r / maxRaised)}"/><text x="${x + barW / 2}" y="${baseY + 14}" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.6">${r}</text>`;
+  }).join("");
+  const barLabels = issues.map((i, idx) => {
+    const x = idx * (barW + gap) + 10 + barW / 2;
+    const shortLabel = String(i.title || `Q${idx + 1}`).slice(0, 6);
+    return `<text x="${x}" y="${baseY - Math.max(2, (raisedCounts[idx] / maxRaised) * chartH) - 6}" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.5">${esc(shortLabel)}</text>`;
+  }).join("");
+  // Donut: consensus vs disputes
+  const consensus = ch.consensus ?? 0;
+  const disputes = ch.disputeCount ?? 0;
+  const total = consensus + disputes;
+  let donutHtml = "";
+  if (total > 0) {
+    const consensusPct = consensus / total;
+    const r = 40, cx = 60, cy = 50, sw = 14;
+    const circ = 2 * Math.PI * r;
+    const consensusArc = circ * consensusPct;
+    donutHtml = `<svg width="120" height="100" viewBox="0 0 120 100" style="flex-shrink:0">
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e5e7eb" stroke-width="${sw}"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#22c55e" stroke-width="${sw}" stroke-dasharray="${consensusArc} ${circ}" stroke-dashoffset="${circ / 4}" transform="rotate(-90 ${cx} ${cy})"/>
+      <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">${Math.round(consensusPct * 100)}%</text>
+      <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.5">${esc(ui.consensusChart)}</text>
+    </svg>`;
+  }
+  return `<section class="card consensus-chart">
+    <h2 class="sec-title">${esc(ui.consensusChart)}</h2>
+    <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+      <svg width="${issues.length * (barW + gap) + 20}" height="${baseY + 20}" viewBox="0 0 ${issues.length * (barW + gap) + 20} ${baseY + 20}" style="max-width:100%;overflow-x:auto">
+        ${bars}${barLabels}
+      </svg>
+      ${donutHtml}
+    </div>
+    <p class="note" style="margin-top:8px;font-size:12px;opacity:0.6">柱状图：每个问题被多少位评审提出 · 环形图：共识 vs 分歧占比</p>
+  </section>`;
+}
+
 function buildStatsHtml(meta, stats, followUpMode, ui) {
   const ch = stats?.chairman || {};
   const cards = [];
@@ -473,6 +525,7 @@ export function renderReportHtml({ meta = {}, finalMarkdown = "", reviews = [], 
     <div class="chips">${chips}</div>
   </section>
   ${statsHtml}
+  ${buildConsensusChart(stats, ui)}
   ${scorecardHtml}
   ${imagesHtml}
   ${lintHtml}
